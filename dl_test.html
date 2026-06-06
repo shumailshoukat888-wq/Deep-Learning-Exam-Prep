@@ -1,0 +1,1364 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Deep Learning MCQ Test</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Sora:wght@300;400;600;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0a0f;
+    --surface: #12121a;
+    --card: #1a1a26;
+    --border: #2a2a40;
+    --accent: #6c63ff;
+    --accent2: #ff6584;
+    --green: #00e676;
+    --red: #ff5252;
+    --yellow: #ffd740;
+    --text: #e8e8f0;
+    --muted: #8888aa;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Sora', sans-serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* Animated background */
+  body::before {
+    content: '';
+    position: fixed;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(ellipse at 20% 20%, rgba(108,99,255,0.08) 0%, transparent 50%),
+                radial-gradient(ellipse at 80% 80%, rgba(255,101,132,0.06) 0%, transparent 50%);
+    animation: bgPulse 8s ease-in-out infinite alternate;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  @keyframes bgPulse {
+    0% { transform: scale(1) rotate(0deg); }
+    100% { transform: scale(1.1) rotate(2deg); }
+  }
+
+  /* ====== SCREENS ====== */
+  .screen { display: none; position: relative; z-index: 1; }
+  .screen.active { display: block; }
+
+  /* ====== START SCREEN ====== */
+  #startScreen {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    padding: 2rem;
+    text-align: center;
+  }
+
+  #startScreen.active { display: flex; }
+
+  .logo-badge {
+    display: inline-block;
+    background: linear-gradient(135deg, var(--accent), var(--accent2));
+    padding: 0.4rem 1.2rem;
+    border-radius: 100px;
+    font-family: 'Space Mono', monospace;
+    font-size: 0.75rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    margin-bottom: 2rem;
+    animation: fadeDown 0.6s ease both;
+  }
+
+  h1 {
+    font-size: clamp(2.5rem, 6vw, 4.5rem);
+    font-weight: 800;
+    line-height: 1.05;
+    margin-bottom: 1rem;
+    animation: fadeDown 0.6s 0.1s ease both;
+  }
+
+  h1 span {
+    background: linear-gradient(135deg, var(--accent), var(--accent2));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .subtitle {
+    color: var(--muted);
+    font-size: 1.1rem;
+    font-weight: 300;
+    margin-bottom: 3rem;
+    animation: fadeDown 0.6s 0.2s ease both;
+  }
+
+  .stats-row {
+    display: flex;
+    gap: 2rem;
+    margin-bottom: 3rem;
+    animation: fadeDown 0.6s 0.3s ease both;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .stat-box {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 1.2rem 2rem;
+    text-align: center;
+  }
+
+  .stat-box .num {
+    font-size: 2rem;
+    font-weight: 800;
+    font-family: 'Space Mono', monospace;
+    color: var(--accent);
+  }
+
+  .stat-box .label {
+    font-size: 0.8rem;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+  }
+
+  /* Settings */
+  .settings-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 2rem;
+    width: 100%;
+    max-width: 500px;
+    margin-bottom: 2rem;
+    animation: fadeDown 0.6s 0.4s ease both;
+    text-align: left;
+  }
+
+  .settings-card h3 {
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--muted);
+    margin-bottom: 1.2rem;
+  }
+
+  .setting-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.8rem 0;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .setting-row:last-child { border-bottom: none; }
+
+  .setting-label {
+    font-size: 0.95rem;
+    font-weight: 600;
+  }
+
+  .setting-label small {
+    display: block;
+    color: var(--muted);
+    font-size: 0.75rem;
+    font-weight: 400;
+  }
+
+  select, input[type="number"] {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    color: var(--text);
+    border-radius: 10px;
+    padding: 0.5rem 1rem;
+    font-family: 'Space Mono', monospace;
+    font-size: 0.9rem;
+    outline: none;
+    cursor: pointer;
+    transition: border-color 0.2s;
+  }
+
+  select:focus, input[type="number"]:focus {
+    border-color: var(--accent);
+  }
+
+  input[type="number"] { width: 80px; text-align: center; }
+
+  .toggle-switch {
+    position: relative;
+    width: 48px;
+    height: 26px;
+  }
+
+  .toggle-switch input { opacity: 0; width: 0; height: 0; }
+
+  .toggle-slider {
+    position: absolute;
+    cursor: pointer;
+    inset: 0;
+    background: var(--border);
+    border-radius: 100px;
+    transition: 0.3s;
+  }
+
+  .toggle-slider:before {
+    content: '';
+    position: absolute;
+    height: 20px;
+    width: 20px;
+    left: 3px;
+    bottom: 3px;
+    background: white;
+    border-radius: 50%;
+    transition: 0.3s;
+  }
+
+  .toggle-switch input:checked + .toggle-slider { background: var(--accent); }
+  .toggle-switch input:checked + .toggle-slider:before { transform: translateX(22px); }
+
+  .btn-start {
+    background: linear-gradient(135deg, var(--accent), var(--accent2));
+    color: white;
+    border: none;
+    border-radius: 16px;
+    padding: 1.1rem 3rem;
+    font-family: 'Sora', sans-serif;
+    font-size: 1.1rem;
+    font-weight: 700;
+    cursor: pointer;
+    animation: fadeDown 0.6s 0.5s ease both;
+    transition: transform 0.2s, box-shadow 0.2s;
+    box-shadow: 0 8px 30px rgba(108,99,255,0.35);
+  }
+
+  .btn-start:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 14px 40px rgba(108,99,255,0.5);
+  }
+
+  .btn-start:active { transform: translateY(0); }
+
+  /* ====== QUIZ SCREEN ====== */
+  #quizScreen {
+    min-height: 100vh;
+    padding: 1.5rem;
+    max-width: 780px;
+    margin: 0 auto;
+  }
+
+  #quizScreen.active { display: block; }
+
+  .quiz-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 1.5rem;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+
+  .progress-info {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.85rem;
+    color: var(--muted);
+  }
+
+  .progress-info strong {
+    color: var(--accent);
+    font-size: 1.1rem;
+  }
+
+  .timer-pill {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 100px;
+    padding: 0.5rem 1.2rem;
+    font-family: 'Space Mono', monospace;
+    font-size: 1rem;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    transition: color 0.3s, border-color 0.3s;
+  }
+
+  .timer-pill.warning { color: var(--yellow); border-color: var(--yellow); }
+  .timer-pill.danger { color: var(--red); border-color: var(--red); animation: timerPulse 0.5s infinite alternate; }
+
+  @keyframes timerPulse {
+    from { opacity: 1; }
+    to { opacity: 0.5; }
+  }
+
+  .score-mini {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.85rem;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 100px;
+    padding: 0.5rem 1.2rem;
+  }
+
+  .score-mini .correct { color: var(--green); }
+  .score-mini .wrong { color: var(--red); }
+
+  /* Progress bar */
+  .progress-bar-wrap {
+    height: 4px;
+    background: var(--border);
+    border-radius: 100px;
+    margin-bottom: 2rem;
+    overflow: hidden;
+  }
+
+  .progress-bar-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--accent), var(--accent2));
+    border-radius: 100px;
+    transition: width 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  /* Question card */
+  .question-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 24px;
+    padding: 2rem;
+    margin-bottom: 1.5rem;
+    animation: slideIn 0.35s ease both;
+  }
+
+  @keyframes slideIn {
+    from { opacity: 0; transform: translateY(16px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .q-meta {
+    display: flex;
+    gap: 0.6rem;
+    margin-bottom: 1.2rem;
+    flex-wrap: wrap;
+  }
+
+  .q-badge {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.7rem;
+    padding: 0.25rem 0.8rem;
+    border-radius: 100px;
+    border: 1px solid;
+  }
+
+  .q-badge.num { color: var(--accent); border-color: rgba(108,99,255,0.4); background: rgba(108,99,255,0.1); }
+  .q-badge.clo { color: var(--accent2); border-color: rgba(255,101,132,0.4); background: rgba(255,101,132,0.1); }
+
+  .question-text {
+    font-size: 1.05rem;
+    font-weight: 600;
+    line-height: 1.6;
+    color: var(--text);
+  }
+
+  /* Options */
+  .options-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 0.7rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .option-btn {
+    background: var(--surface);
+    border: 1.5px solid var(--border);
+    border-radius: 14px;
+    padding: 1rem 1.2rem;
+    text-align: left;
+    cursor: pointer;
+    transition: all 0.2s;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    font-family: 'Sora', sans-serif;
+    font-size: 0.95rem;
+    color: var(--text);
+    animation: fadeOption 0.3s ease both;
+  }
+
+  .option-btn:nth-child(1) { animation-delay: 0.05s; }
+  .option-btn:nth-child(2) { animation-delay: 0.1s; }
+  .option-btn:nth-child(3) { animation-delay: 0.15s; }
+  .option-btn:nth-child(4) { animation-delay: 0.2s; }
+  .option-btn:nth-child(5) { animation-delay: 0.25s; }
+
+  @keyframes fadeOption {
+    from { opacity: 0; transform: translateX(-10px); }
+    to { opacity: 1; transform: translateX(0); }
+  }
+
+  .option-btn:hover:not(:disabled) {
+    border-color: var(--accent);
+    background: rgba(108,99,255,0.1);
+    transform: translateX(4px);
+  }
+
+  .option-btn:disabled { cursor: default; }
+
+  .option-letter {
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
+    background: var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Space Mono', monospace;
+    font-size: 0.8rem;
+    font-weight: 700;
+    flex-shrink: 0;
+    transition: background 0.2s;
+  }
+
+  .option-btn.selected { border-color: var(--accent); background: rgba(108,99,255,0.12); }
+  .option-btn.selected .option-letter { background: var(--accent); color: white; }
+
+  .option-btn.correct { border-color: var(--green); background: rgba(0,230,118,0.1); }
+  .option-btn.correct .option-letter { background: var(--green); color: #000; }
+
+  .option-btn.wrong { border-color: var(--red); background: rgba(255,82,82,0.1); }
+  .option-btn.wrong .option-letter { background: var(--red); color: white; }
+
+  /* Feedback */
+  .feedback-box {
+    border-radius: 14px;
+    padding: 1rem 1.2rem;
+    margin-bottom: 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    font-weight: 600;
+    animation: fadeIn 0.3s ease;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: scale(0.96); }
+    to { opacity: 1; transform: scale(1); }
+  }
+
+  .feedback-box.correct-fb { background: rgba(0,230,118,0.12); border: 1px solid rgba(0,230,118,0.3); color: var(--green); }
+  .feedback-box.wrong-fb { background: rgba(255,82,82,0.12); border: 1px solid rgba(255,82,82,0.3); color: var(--red); }
+
+  .feedback-icon { font-size: 1.5rem; }
+
+  /* Nav buttons */
+  .nav-row {
+    display: flex;
+    gap: 1rem;
+    justify-content: flex-end;
+  }
+
+  .btn-next, .btn-skip, .btn-prev {
+    border: none;
+    border-radius: 12px;
+    padding: 0.85rem 1.8rem;
+    font-family: 'Sora', sans-serif;
+    font-size: 0.95rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+
+  .btn-next {
+    background: linear-gradient(135deg, var(--accent), var(--accent2));
+    color: white;
+    box-shadow: 0 4px 20px rgba(108,99,255,0.3);
+  }
+
+  .btn-next:hover { transform: translateY(-2px); box-shadow: 0 8px 28px rgba(108,99,255,0.45); }
+  .btn-next:disabled { opacity: 0.4; cursor: default; transform: none; }
+
+  .btn-skip {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    color: var(--muted);
+  }
+
+  .btn-skip:hover { border-color: var(--accent); color: var(--accent); }
+
+  .btn-prev {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    color: var(--muted);
+  }
+
+  .btn-prev:hover { border-color: var(--muted); color: var(--text); }
+
+  /* ====== RESULTS SCREEN ====== */
+  #resultsScreen {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    padding: 3rem 1.5rem;
+    max-width: 860px;
+    margin: 0 auto;
+  }
+
+  #resultsScreen.active { display: flex; }
+
+  .result-header { text-align: center; margin-bottom: 3rem; animation: fadeDown 0.5s ease both; }
+
+  .grade-ring {
+    width: 160px;
+    height: 160px;
+    border-radius: 50%;
+    background: conic-gradient(var(--accent) var(--pct, 0%), var(--border) 0%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 2rem;
+    position: relative;
+  }
+
+  .grade-ring::before {
+    content: '';
+    position: absolute;
+    width: 130px;
+    height: 130px;
+    border-radius: 50%;
+    background: var(--bg);
+  }
+
+  .grade-text {
+    position: relative;
+    z-index: 1;
+    text-align: center;
+  }
+
+  .grade-pct {
+    font-family: 'Space Mono', monospace;
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--accent);
+  }
+
+  .grade-label {
+    font-size: 0.75rem;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+  }
+
+  .result-title {
+    font-size: 2rem;
+    font-weight: 800;
+    margin-bottom: 0.5rem;
+  }
+
+  .result-sub { color: var(--muted); font-size: 0.95rem; }
+
+  .result-stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 1rem;
+    width: 100%;
+    max-width: 600px;
+    margin-bottom: 2.5rem;
+    animation: fadeDown 0.5s 0.15s ease both;
+  }
+
+  .res-stat {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 1.2rem;
+    text-align: center;
+  }
+
+  .res-stat .val {
+    font-family: 'Space Mono', monospace;
+    font-size: 1.8rem;
+    font-weight: 700;
+  }
+
+  .res-stat.c .val { color: var(--green); }
+  .res-stat.w .val { color: var(--red); }
+  .res-stat.s .val { color: var(--yellow); }
+  .res-stat .lbl { font-size: 0.75rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.1em; }
+
+  .grade-banner {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 1.2rem 2rem;
+    font-size: 1.1rem;
+    font-weight: 700;
+    margin-bottom: 2rem;
+    animation: fadeDown 0.5s 0.2s ease both;
+  }
+
+  /* Review section */
+  .review-section {
+    width: 100%;
+    max-width: 780px;
+    animation: fadeDown 0.5s 0.3s ease both;
+  }
+
+  .review-section h3 {
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--muted);
+    margin-bottom: 1rem;
+  }
+
+  .review-item {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 1.2rem;
+    margin-bottom: 0.8rem;
+    display: flex;
+    gap: 1rem;
+    align-items: flex-start;
+  }
+
+  .review-item.correct-rev { border-color: rgba(0,230,118,0.3); }
+  .review-item.wrong-rev { border-color: rgba(255,82,82,0.3); }
+  .review-item.skip-rev { border-color: rgba(255,215,64,0.3); }
+
+  .review-icon { font-size: 1.2rem; flex-shrink: 0; margin-top: 2px; }
+
+  .review-content { flex: 1; min-width: 0; }
+
+  .review-q {
+    font-size: 0.9rem;
+    font-weight: 600;
+    margin-bottom: 0.4rem;
+    line-height: 1.4;
+  }
+
+  .review-ans {
+    font-size: 0.8rem;
+    color: var(--muted);
+    font-family: 'Space Mono', monospace;
+  }
+
+  .review-ans span { margin-right: 1rem; }
+  .review-ans .y { color: var(--green); }
+  .review-ans .n { color: var(--red); }
+
+  /* Restart button */
+  .btn-restart {
+    background: linear-gradient(135deg, var(--accent), var(--accent2));
+    color: white;
+    border: none;
+    border-radius: 16px;
+    padding: 1rem 2.5rem;
+    font-family: 'Sora', sans-serif;
+    font-size: 1rem;
+    font-weight: 700;
+    cursor: pointer;
+    margin-top: 2rem;
+    margin-bottom: 3rem;
+    box-shadow: 0 8px 30px rgba(108,99,255,0.35);
+    transition: transform 0.2s, box-shadow 0.2s;
+    animation: fadeDown 0.5s 0.4s ease both;
+  }
+
+  .btn-restart:hover { transform: translateY(-3px); box-shadow: 0 14px 40px rgba(108,99,255,0.5); }
+
+  @keyframes fadeDown {
+    from { opacity: 0; transform: translateY(-12px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* Filter tabs on results */
+  .filter-tabs {
+    display: flex;
+    gap: 0.5rem;
+    margin-bottom: 1rem;
+    flex-wrap: wrap;
+  }
+
+  .ftab {
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--muted);
+    border-radius: 100px;
+    padding: 0.4rem 1rem;
+    font-size: 0.8rem;
+    font-family: 'Space Mono', monospace;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+
+  .ftab.active, .ftab:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+    background: rgba(108,99,255,0.1);
+  }
+
+  /* Scrollbar */
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { background: var(--bg); }
+  ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+  ::-webkit-scrollbar-thumb:hover { background: var(--accent); }
+</style>
+</head>
+<body>
+
+<!-- ========== START SCREEN ========== -->
+<div id="startScreen" class="screen active">
+  <div class="logo-badge">🧠 Deep Learning Exam Prep</div>
+  <h1>MCQ <span>Test Portal</span></h1>
+  <p class="subtitle">CNNs · Detection · Segmentation · Tracking · Transfer Learning</p>
+
+  <div class="stats-row">
+    <div class="stat-box">
+      <div class="num" id="totalQCount">150</div>
+      <div class="label">Total Questions</div>
+    </div>
+    <div class="stat-box">
+      <div class="num">2</div>
+      <div class="label">CLOs Covered</div>
+    </div>
+    <div class="stat-box">
+      <div class="num">5</div>
+      <div class="label">Options Each</div>
+    </div>
+  </div>
+
+  <div class="settings-card">
+    <h3>⚙️ Test Settings</h3>
+    <div class="setting-row">
+      <div class="setting-label">
+        Number of Questions
+        <small>How many MCQs per test</small>
+      </div>
+      <input type="number" id="numQs" value="20" min="5" max="150">
+    </div>
+    <div class="setting-row">
+      <div class="setting-label">
+        Timer per Question
+        <small>Seconds (0 = no timer)</small>
+      </div>
+      <input type="number" id="timerSecs" value="30" min="0" max="120">
+    </div>
+    <div class="setting-row">
+      <div class="setting-label">
+        Shuffle Questions
+        <small>Random order every time</small>
+      </div>
+      <label class="toggle-switch">
+        <input type="checkbox" id="shuffleQ" checked>
+        <span class="toggle-slider"></span>
+      </label>
+    </div>
+    <div class="setting-row">
+      <div class="setting-label">
+        Show Feedback Instantly
+        <small>See correct answer after each</small>
+      </div>
+      <label class="toggle-switch">
+        <input type="checkbox" id="instantFb" checked>
+        <span class="toggle-slider"></span>
+      </label>
+    </div>
+    <div class="setting-row">
+      <div class="setting-label">
+        CLO Filter
+        <small>Which section to test</small>
+      </div>
+      <select id="cloFilter">
+        <option value="all">All CLOs</option>
+        <option value="clo2">CLO 2 Only</option>
+        <option value="clo3">CLO 3 Only</option>
+      </select>
+    </div>
+  </div>
+
+  <button class="btn-start" onclick="startTest()">Start Test →</button>
+</div>
+
+<!-- ========== QUIZ SCREEN ========== -->
+<div id="quizScreen" class="screen">
+  <div class="quiz-header">
+    <div class="progress-info">
+      Question <strong id="qCurrent">1</strong> of <strong id="qTotal">20</strong>
+    </div>
+    <div class="timer-pill" id="timerPill">
+      ⏱ <span id="timerDisplay">--</span>
+    </div>
+    <div class="score-mini">
+      <span class="correct" id="scoreCorrect">0</span> ✓ &nbsp;
+      <span class="wrong" id="scoreWrong">0</span> ✗
+    </div>
+  </div>
+
+  <div class="progress-bar-wrap">
+    <div class="progress-bar-fill" id="progressBar" style="width:0%"></div>
+  </div>
+
+  <div class="question-card" id="questionCard">
+    <div class="q-meta">
+      <span class="q-badge num" id="qNumBadge">Q1</span>
+      <span class="q-badge clo" id="qCloBadge">CLO2</span>
+    </div>
+    <div class="question-text" id="questionText">Loading...</div>
+  </div>
+
+  <div class="options-grid" id="optionsGrid"></div>
+
+  <div id="feedbackBox" style="display:none" class="feedback-box">
+    <span class="feedback-icon" id="fbIcon"></span>
+    <span id="fbText"></span>
+  </div>
+
+  <div class="nav-row">
+    <button class="btn-skip" onclick="skipQuestion()" id="btnSkip">Skip →</button>
+    <button class="btn-next" onclick="nextQuestion()" id="btnNext" disabled>Next →</button>
+  </div>
+</div>
+
+<!-- ========== RESULTS SCREEN ========== -->
+<div id="resultsScreen" class="screen">
+  <div class="result-header">
+    <div class="grade-ring" id="gradeRing">
+      <div class="grade-text">
+        <div class="grade-pct" id="gradePct">0%</div>
+        <div class="grade-label">Score</div>
+      </div>
+    </div>
+    <div class="result-title" id="resultTitle">Test Complete!</div>
+    <div class="result-sub" id="resultSub"></div>
+  </div>
+
+  <div class="result-stats">
+    <div class="res-stat c">
+      <div class="val" id="resCorrect">0</div>
+      <div class="lbl">Correct</div>
+    </div>
+    <div class="res-stat w">
+      <div class="val" id="resWrong">0</div>
+      <div class="lbl">Wrong</div>
+    </div>
+    <div class="res-stat s">
+      <div class="val" id="resSkipped">0</div>
+      <div class="lbl">Skipped</div>
+    </div>
+    <div class="res-stat">
+      <div class="val" id="resTime" style="color:var(--accent)">0s</div>
+      <div class="lbl">Time Taken</div>
+    </div>
+  </div>
+
+  <div class="grade-banner" id="gradeBanner">📊 Calculating...</div>
+
+  <button class="btn-restart" onclick="restartTest()">🔄 Retake Test</button>
+  <button class="btn-restart" onclick="goHome()" style="background:var(--card);border:1px solid var(--border);margin-left:1rem;">🏠 Home</button>
+
+  <div class="review-section">
+    <div class="filter-tabs">
+      <button class="ftab active" onclick="filterReview('all', this)">All</button>
+      <button class="ftab" onclick="filterReview('wrong', this)">❌ Wrong</button>
+      <button class="ftab" onclick="filterReview('correct', this)">✅ Correct</button>
+      <button class="ftab" onclick="filterReview('skip', this)">⏭ Skipped</button>
+    </div>
+    <h3>Question Review</h3>
+    <div id="reviewList"></div>
+  </div>
+</div>
+
+<script>
+// ===================== QUESTION DATA =====================
+const ALL_QUESTIONS = [
+  // ===== CLO2 =====
+  {clo:'CLO2',q:"A factory QC engineer slides a 3×3 kernel with stride 2 over a 32×32 single-channel feature map using 'valid' (no padding). What is the spatial size of one output feature map?",opts:["16×16","15×15","32×32","8×8","14×14"],ans:1},
+  {clo:'CLO2',q:"Compared with fully-connected first layers on raw pixels, convolution primarily gains parameter efficiency because it uses:",opts:["pairwise dot products of all pixels","random feature dropout at test time","local connectivity and weight sharing","sorting pixels lexicographically","global softmax over the whole image"],ans:2},
+  {clo:'CLO2',q:"In a typical CNN block Conv → ReLU → MaxPool(2×2), the main role of max pooling is to:",opts:["normalize batch statistics to zero mean","learn a new set of filters from unlabeled text","increase spatial resolution","introduce translation tolerance / reduce spatial size","replace gradients with random noise"],ans:3},
+  {clo:'CLO2',q:"Valid convolution (no padding) with a k×k kernel most directly implies output is smaller than input when:",opts:["only if the image is grayscale","only if batch normalization is enabled","k > 1 and padding is zero","k = 1 always","stride is 1 only"],ans:2},
+  {clo:'CLO2',q:"Same convolution with appropriate padding is often used in deep networks mainly to:",opts:["guarantee a 10× speedup on CPU","eliminate overfitting without data","preserve spatial dimensions through layers","remove the need for any nonlinearity","convert video to audio"],ans:2},
+  {clo:'CLO2',q:"A student claims: 'More filters in a conv layer always mean fewer parameters than the previous layer.' This is:",opts:["true only for 1×1 convolutions","true if stride equals kernel size","guaranteed by pooling","false; more filters increases output depth and typically increases parameter count","always true"],ans:3},
+  {clo:'CLO2',q:"Depthwise separable convolution (as in MobileNet-style blocks) splits work mainly to:",opts:["apply softmax on each pixel independently","quantize labels to 8-bit integers only","replace backpropagation","factor spatial mixing and per-channel mixing to reduce compute","remove activation functions"],ans:3},
+  {clo:'CLO2',q:"During CNN training for image classification, cross-entropy loss paired with softmax outputs is standard because it:",opts:["forces all logits to become identical","measures mismatch between predicted class probabilities and one-hot targets","optimizes bounding-box overlap","counts mis-pooled pixels only","replaces convolutions with decision trees"],ans:1},
+  {clo:'CLO2',q:"If a conv layer output has shape (batch=8, channels=64, height=7, width=7), flattening before a linear classifier yields a vector length of:",opts:["8×7×7","64×7×7","7","8×64","64"],ans:1},
+  {clo:'CLO2',q:"A common recipe when fine-tuning: __________ learning rate for early layers and __________ rate for the new head.",opts:["very high; zero","same; same always","random; fixed infinite","higher; lower","lower; higher"],ans:4},
+  {clo:'CLO2',q:"Global Average Pooling (GAP) before the final linear layer mainly helps by:",opts:["computing optical flow","doubling image width","forcing stride=0","running RANSAC on SIFT","reducing spatial dimensions to a single vector per channel without huge FC weights"],ans:4},
+  {clo:'CLO2',q:"Receptive field of deeper conv layers tends to grow because:",opts:["batch norm removes spatial structure","pooling always shrinks the receptive field","stride reduces gradients only","each layer can integrate information from a larger region of the input","RGB channels become independent"],ans:3},
+  {clo:'CLO2',q:"A satellite team uses heavy data augmentation (flips, crops, color jitter). A reasonable expectation vs training on raw images is:",opts:["makes convolution non-commutative","removes need for validation set always","higher train accuracy always","better generalization with similar or slightly lower train fit","impossible to train CNNs"],ans:3},
+  {clo:'CLO2',q:"1×1 convolutions are useful in CNN architectures primarily to:",opts:["compute edge maps like Canny","perform channel mixing / projection without changing spatial size","invert pooling operations exactly","replace all 3×3 kernels always","encode temporal motion"],ans:1},
+  {clo:'CLO2',q:"In VGG-style stacks of 3×3 convolutions, using multiple small kernels instead of one large kernel often:",opts:["increases nonlinearity depth between receptive field growth and reduces parameters vs one huge kernel","makes the network equivalent to k-means","removes all nonlinearities","requires no activation functions","forces binary outputs"],ans:0},
+  {clo:'CLO2',q:"Gradient-based training of CNNs relies on:",opts:["rule chaining without gradients","backpropagation through differentiable operations","histogram equalization only","only forward passes","sorting convolution outputs"],ans:1},
+  {clo:'CLO2',q:"Dropout in fully-connected layers of a CNN classifier is applied during training mainly to:",opts:["increase test-time stochasticity on purpose","quantize filters to binary","compute convolutions faster","stochastic regularization / reduce co-adaptation","replace labels with cluster IDs"],ans:3},
+  {clo:'CLO2',q:"If two CNN architectures have identical training loss but different validation loss, the better next step is usually to:",opts:["freeze all layers permanently","always add more train layers only","compare regularization, capacity, and data augmentation — not train loss alone","remove validation set","set learning rate to infinity"],ans:2},
+  {clo:'CLO2',q:"A 5×5 input, one channel, one 3×3 kernel, stride 1, zero padding 1 (symmetric). Output spatial size is:",opts:["3×3","4×4","1×1","5×5","7×7"],ans:3},
+  {clo:'CLO2',q:"Batch Normalization during training uses batch statistics; at inference typical frameworks use:",opts:["always zeros","running averages learned during training","optical flow vectors","fresh random batch stats","image histograms only"],ans:1},
+  {clo:'CLO2',q:"Which statement best matches 'translation equivariance' of convolutions?",opts:["softmax guarantees equivariance","the network cannot detect edges","the output is always invariant to any translation without pooling","convolution removes all spatial information","shifting the input shifts the feature map correspondingly"],ans:4},
+  {clo:'CLO2',q:"A medical resident trains a 3-class skin lesion CNN on 900 images and gets 99% train accuracy but 62% validation. Most likely diagnosis is:",opts:["labels are always wrong","severe overfitting / insufficient data or regularization","need smaller model always","impossible for CNNs","definitely underfitting"],ans:1},
+  {clo:'CLO2',q:"A 3×3×64→128 conv layer (same padding, bias included): parameter count is approximately:",opts:["64×128 only","3×3×224 + 128","3×3×128 + 128","3×3×64×128 + 128","224×224×128"],ans:3},
+  {clo:'CLO2',q:"You download ImageNet-pretrained ResNet50, replace the final FC for 12 classes, freeze all backbone weights and train only the new head. This is best described as:",opts:["unsupervised GAN inversion","optical flow estimation","training from scratch on ImageNet","semantic instance panoptic fusion","feature extraction with a linear (or small) head"],ans:4},
+  {clo:'CLO2',q:"Fine-tuning the last residual stages + head while keeping early layers frozen is often preferred when:",opts:["you only do background subtraction","you remove all nonlinearities","the new dataset is small but related, to reduce overfitting risk","you want zero gradients","you have unlimited unrelated data"],ans:2},
+  {clo:'CLO2',q:"Using a pretrained VGG as a fixed feature extractor then training an SVM; in modern practice the SVM is often replaced by:",opts:["k-means on raw pixels","a differentiable FC or small MLP trained end-to-end with (partial) backprop","Apriori on baskets","Dijkstra shortest paths","TCP congestion control"],ans:1},
+  {clo:'CLO2',q:"MobileNetV2 pretrained features on mobile are attractive mainly because of:",opts:["efficiency-oriented depthwise separable designs vs full dense convs everywhere","removing all pooling","guaranteed SOTA on all segmentation","no need for any multiply-adds","exclusively larger kernels than ResNet"],ans:0},
+  {clo:'CLO2',q:"Domain shift: aerial pretrained model applied to endoscopy images often fails unless you:",opts:["use stride 0","only increase JPEG quality","convert to grayscale and expect magic","adapt with fine-tuning / domain adaptation / more in-domain data","remove batch norm always"],ans:3},
+  {clo:'CLO2',q:"Which pair best contrasts transfer-learning modes?",opts:["ReLU vs SQL","sliding window vs bubble sort","ROC vs DNS","YOLO vs Dijkstra","frozen backbone + train head vs update some/all backbone weights (fine-tuning)"],ans:4},
+  {clo:'CLO2',q:"A startup has 200 labeled PCB images. The most defensible first model choice is often:",opts:["remove validation","only HOG+SVM","train ViT-huge from scratch","strong pretrained backbone + small head + heavy augmentation + careful fine-tune schedule","ResNet152 from random init without augmentation"],ans:3},
+  {clo:'CLO2',q:"When fine-tuning, learning rate warm-up or discriminative LR schedules help because:",opts:["conv layers have no gradients","SGD cannot work on GPUs","pretrained weights must never move","softmax requires LR=0","large updates to pretrained weights can destroy useful features early"],ans:4},
+  {clo:'CLO2',q:"Feature extraction (frozen backbone) typically has __________ GPU memory for training new head than full fine-tuning.",opts:["higher","infinite","unrelated","lower","identical always"],ans:3},
+  {clo:'CLO2',q:"You unfreeze the entire pretrained network on a tiny dataset without regularization. The highest risk is:",opts:["always better generalization","catastrophic forgetting / overfitting the pretrained representation","backprop stops","ImageNet weights become illegal","impossible to overfit CNNs"],ans:1},
+  {clo:'CLO2',q:"Practical transfer step after replacing classifier head: compute logits shape should match:",opts:["number of classes in the new task","kernel size only","pooling window","ImageNet 1 always","video FPS"],ans:0},
+  {clo:'CLO2',q:"Using pretrained embeddings from a self-supervised vision model then a small supervised head is still conceptually:",opts:["not transfer learning","only classical CV","only semantic segmentation","transfer / representation learning leveraged for downstream task","only R-CNN"],ans:3},
+  {clo:'CLO2',q:"A naive sliding-window detector at multiple scales on HD frames is impractical mainly due to:",opts:["combinatorial explosion of windows × classifiers per frame","only works on MNIST","inability to use RGB","convolution theorem forbids it","requires segmentation masks"],ans:0},
+  {clo:'CLO2',q:"R-CNN (region proposals + CNN per region) was accurate but slow primarily because:",opts:["it uses only 1×1 filters","it skips feature extraction","it cannot use GPUs","it has no parameters","it runs a deep CNN forward pass per region proposal (thousands)"],ans:4},
+  {clo:'CLO2',q:"Fast R-CNN speeds training/inference vs R-CNN mainly by:",opts:["removing proposals","sharing CNN feature computation for the whole image then ROI pooling in feature space","replacing conv with sorting","processing one pixel at a time","using only fully connected layers on pixels"],ans:1},
+  {clo:'CLO2',q:"Faster R-CNN introduces a Region Proposal Network (RPN) to:",opts:["estimate optical flow","segment instances","compress JPEG","learn proposals jointly with detection in an end-to-end-friendly way","cluster SIFT descriptors"],ans:3},
+  {clo:'CLO2',q:"YOLO frames detection as:",opts:["only semantic segmentation","pure background subtraction","graph cuts on pixels","thousands of independent SVMs on HOG","a single regression pass predicting boxes and classes from a grid"],ans:4},
+  {clo:'CLO2',q:"SSD predicts detections at:",opts:["only optical flow fields","only the final 1×1 layer always","only instance masks","multiple feature map layers / scales for multi-scale objects","only the first conv layer"],ans:3},
+  {clo:'CLO2',q:"For real-time traffic monitoring at 30 FPS on an edge GPU, __________ family detectors are more often chosen than per-region R-CNN pipelines.",opts:["classical Viola–Jones only","kNN on raw pixels","pure sliding-window AlexNet per patch","single-stage (YOLO/SSD-like)","Apriori"],ans:3},
+  {clo:'CLO2',q:"Intersection-over-Union (IoU) primarily measures:",opts:["learning rate magnitude","filter orthogonality","classification top-5 error","video frame difference","overlap quality between predicted and ground-truth boxes"],ans:4},
+  {clo:'CLO2',q:"Non-Maximum Suppression (NMS) post-processing is used to:",opts:["remove redundant overlapping detections of the same object","train the backbone","increase duplicate boxes","estimate camera pose","compute conv gradients"],ans:0},
+  {clo:'CLO2',q:"Anchor boxes / priors in detectors help by:",opts:["guaranteeing segmentation","providing shape priors so the network predicts offsets rather than arbitrary scales from scratch","encoding audio","removing need for convolutions","replacing loss functions"],ans:1},
+  {clo:'CLO2',q:"A two-stage detector often trades __________ for __________ compared with one-stage YOLO-like models.",opts:["memory; inability to run on GPU","simplicity; removal of all parameters","labels; raw pixels","accuracy; impossible to train","speed; potentially higher precision on hard cases"],ans:4},
+  {clo:'CLO2',q:"Small object detection in CNN detectors is hard partly because:",opts:["RGB has no red channel","low-resolution feature maps may lose fine spatial cues after downsampling","NMS always deletes small objects by definition","stride cannot be >1","softmax removes small objects"],ans:1},
+  {clo:'CLO2',q:"Training object detectors often combines classification loss with:",opts:["only k-means loss","JPEG compression ratio","only dropout loss","localization / box regression loss","sorting loss on filenames"],ans:3},
+  {clo:'CLO2',q:"mAP (mean Average Precision) across IoU thresholds (COCO-style) rewards detectors that are:",opts:["random in boxes","ignoring localization","both accurate in class prediction and precise in localization","always outputting full-image boxes","only fast at softmax"],ans:2},
+  {clo:'CLO2',q:"Compared to Faster R-CNN, early YOLO versions sometimes struggled more with:",opts:["loading PNG files","sorting arrays","groups of small crowded objects due to grid competition","reading 224×224 ImageNet","computing conv on GPU"],ans:2},
+  {clo:'CLO2',q:"Data augmentation for detection: random __________ can break label alignment unless adjusted.",opts:["translation with box shift","mosaic if labels remapped","crop that cuts objects without updating boxes","photometric noise with box update","all augmentations are always label-safe without thought"],ans:2},
+  {clo:'CLO2',q:"Semantic segmentation output has shape conceptually like:",opts:["optical flow only","H×W per-class logits or H×W label map","audio spectrogram","N×4 for N detections only","1 scalar class"],ans:1},
+  {clo:'CLO2',q:"Instance segmentation differs from semantic segmentation because it:",opts:["separates individual object instances of the same class","removes all pixels","outputs bounding boxes only","only classifies whole images","cannot use CNNs"],ans:0},
+  {clo:'CLO2',q:"U-Net is well suited to biomedical segmentation largely due to:",opts:["skip connections merging encoder spatial detail with decoder semantics","no pooling","exclusively 1D convolutions","only fully connected layers","requires no labels"],ans:0},
+  {clo:'CLO2',q:"Mask R-CNN extends Faster R-CNN with a branch that predicts:",opts:["only optical flow","per-instance binary masks in addition to boxes and classes","only SIFT keypoints","JPEG tables","only semantic labels without instances"],ans:1},
+  {clo:'CLO2',q:"A common segmentation training loss sums per-pixel:",opts:["k-means objective on RGB","L2 on filenames","IoU for boxes only","sorting loss","cross-entropy (or focal) over classes"],ans:4},
+  {clo:'CLO2',q:"Handling class imbalance in lesion segmentation often uses:",opts:["always accuracy metric","train without loss","weighted CE, focal loss, or careful sampling","only max pooling loss","remove minority class pixels"],ans:2},
+  {clo:'CLO2',q:"Evaluation for segmentation often reports IoU per class; mean IoU aggregates by:",opts:["measuring FPS only","bounding-box NMS","counting only background","counting parameters","averaging IoU across classes"],ans:4},
+  {clo:'CLO2',q:"Encoder–decoder segmentation architectures need upsampling because:",opts:["conv always doubles H and W","encoder downsamples; decoder must recover spatial resolution for dense labels","pooling increases resolution","encoder outputs class scores already at full res always","softmax requires upsampling"],ans:1},
+  {clo:'CLO2',q:"Dilated convolutions in segmentation backbones can help by:",opts:["removing receptive field","expanding receptive field without losing as much resolution as aggressive pooling","only for audio","forcing instance IDs","eliminating gradients"],ans:1},
+  {clo:'CLO2',q:"Panoptic segmentation combines:",opts:["only bounding boxes","only optical flow","stuff-like semantic regions and thing-like instance objects into one unified labeling","only clustering","only edge maps"],ans:2},
+  {clo:'CLO2',q:"Heavy domain shift (train on summer, test on snow) hurts segmentation because:",opts:["U-Net cannot run on GPU","softmax breaks","appearance statistics change while label semantics are tied to visual cues","snow removes all convolutions","stride becomes undefined"],ans:2},
+  {clo:'CLO2',q:"Post-processing CRFs were historically used with CNN segmentation to:",opts:["enforce local label consistency / sharp boundaries","train conv filters","replace backprop","detect faces only","decode video codecs"],ans:0},
+  {clo:'CLO2',q:"Instance segmentation for robotic grasping is more useful than semantic alone when the robot must:",opts:["play audio","ignore depth","distinguish two touching objects of the same class","compress the scene to one number","only know 'object' pixels"],ans:2},
+  {clo:'CLO2',q:"Transposed convolution (deconv) in decoders can cause checkerboard artifacts if:",opts:["only for detection","only on MNIST","only when using ReLU","kernel size not divisible by stride or poor initialization","always; therefore never used"],ans:3},
+  {clo:'CLO2',q:"A surveillance analyst treats a 1080p video as a sequence of 2D arrays per frame. The fundamental difference vs a single image task is:",opts:["RGB is undefined for video","labels are always per video never per frame","temporal continuity / redundant information across time","convolution does not apply to frames","videos cannot be stored digitally"],ans:2},
+  {clo:'CLO2',q:"Frame differencing for motion cueing highlights pixels where:",opts:["intensity changed between consecutive frames","JPEG headers differ","optical flow is zero always","always static background only","semantic classes change only"],ans:0},
+  {clo:'CLO2',q:"Gaussian Mixture Model (GMM) background modeling classifies pixels as foreground when:",opts:["they are always foreground","they do not match the learned background distribution well","they are green","the video has no time dimension","they have zero gradient"],ans:1},
+  {clo:'CLO2',q:"Morphological opening/closing after a binary motion mask is often used to:",opts:["compute softmax","train YOLO","remove speckle noise and fill small holes","replace conv layers","estimate depth from mono"],ans:2},
+  {clo:'CLO2',q:"A simple tracker associates detections frame-to-frame using nearest-center heuristic. Failure mode when people cross paths is:",opts:["always perfect","NMS explosion","pooling removes people","ID switches / wrong association","ImageNet collapse"],ans:3},
+  {clo:'CLO2',q:"Temporal median filter on background estimation is robust to:",opts:["semantic segmentation labels","JPEG compression always","3D point clouds only","all fast motion always without error","short transient objects compared to naive mean"],ans:4},
+  {clo:'CLO2',q:"Optical flow estimates:",opts:["only instance masks","only global image class","only audio pitch","per-pixel motion vector between frames (or patch motion)","only bounding boxes"],ans:3},
+  {clo:'CLO2',q:"Lucas–Kanade optical flow assumes:",opts:["brightness constancy and local spatial coherence within a window","segmentation masks are given","flow is always zero","video has one frame","objects teleport randomly"],ans:0},
+  {clo:'CLO2',q:"Horn–Schunck optical flow adds a global smoothness term which tends to:",opts:["only work on 4K","replace CNNs","fill in ambiguous regions at the cost of oversmoothing discontinuities","detect only cars","remove all motion"],ans:2},
+  {clo:'CLO2',q:"Kalman filtering in tracking predicts the next state using:",opts:["only softmax","only k-means","a motion model + measurement updates with uncertainty","JPEG DCT","NMS on pixels"],ans:2},
+  {clo:'CLO2',q:"Two-stream networks for action recognition often fuse:",opts:["RGB appearance stream with motion/optical-flow-like stream","only HOG","only audio MFCC","only batch norm statistics","only semantic maps without RGB"],ans:0},
+  {clo:'CLO2',q:"3D convolutions over clip tensors (T×H×W) model __________ explicitly at the cost of __________.",opts:["NMS; lower accuracy always","temporal dynamics; higher compute/memory","JPEG; lower compute always","only spatial edges; nothing","semantic stuff; lower parameters always"],ans:1},
+  {clo:'CLO2',q:"Tube proposals / linking detections in video extend 2D detectors by:",opts:["removing time dimension","only classifying one frame","enforcing temporal consistency or trajectory reasoning","using only GMM","converting video to ASCII"],ans:2},
+  {clo:'CLO2',q:"Siamese trackers (early deep trackers) often learn:",opts:["only optical flow ground truth","semantic segmentation of full city","only audio","similarity between template and search region for localization","only instance masks on COCO"],ans:3},
+  {clo:'CLO2',q:"Correlation filter / discriminant tracking ideas relate to learning:",opts:["JPEG quantization","only ViT pretraining","RANSAC homography always","only kNN on pixels","a template that peaks at the target location in correlation response"],ans:4},
+  {clo:'CLO2',q:"When applying a frame CNN per-frame then smoothing boxes over time, a downside is:",opts:["impossible to run in real time","guarantees perfect IDs","cannot use GPUs","removes need for NMS","jitter / unstable boxes without explicit temporal model"],ans:4},
+  {clo:'CLO2',q:"Event cameras vs standard frames impact tracking because:",opts:["they are identical to JPEG","they forbid neural networks","asynchronous sparse events change data representation and motion cues","they remove motion entirely","they output only bounding boxes"],ans:2},
+  {clo:'CLO2',q:"Deep SORT improves SORT mainly by:",opts:["appearance embeddings to reduce ID switches","forcing segmentation","removing detections","skipping Kalman filter","using only optical flow"],ans:0},
+  {clo:'CLO2',q:"In the ImageNet 2012 breakthrough, a practical reason CNN depth suddenly became trainable at scale was:",opts:["removing all pooling layers worldwide","eliminating convolution entirely","switching to exclusively linear activations","GPUs + ReLU + data augmentation + techniques like dropout (AlexNet-era recipe)","using only 1×1 inputs"],ans:3},
+  {clo:'CLO2',q:"A single 1×1 convolution layer maps 512→256 channels at spatial size 14×14 (bias included). Its parameter count is:",opts:["3×3×512×256 + 256","256 only","512×256 only","1×1×512×256 + 256","14×14×256"],ans:3},
+  {clo:'CLO2',q:"Multi-scale anchor boxes in Faster R-CNN are primarily intended to:",opts:["compute optical flow","replace the softmax loss","perform semantic segmentation directly","remove the need for convolution","match prior shapes/sizes so the regressor learns small residual adjustments across object scales"],ans:4},
+  {clo:'CLO2',q:"SSD uses multiple feature layers with different resolutions mainly so that the network can:",opts:["run only on grayscale medical slices","avoid using non-maximum suppression","detect objects at several scales using appropriate feature map strides","train without any labels","eliminate depthwise separable convolutions"],ans:2},
+  {clo:'CLO2',q:"Dice loss is sometimes preferred in imbalanced segmentation because:",opts:["it only applies to bounding boxes","it guarantees instance IDs","it requires no predictions","it removes the need for any decoder","it directly optimizes overlap-related objectives and can be less dominated by background pixels"],ans:4},
+  {clo:'CLO2',q:"OpenCV MOG2-style adaptive mixtures 'detect shadows' flag: when enabled, shadow pixels are typically:",opts:["always erased from the video file","converted into optical flow vectors automatically","used to train YOLO anchors","mapped to panoptic labels","labeled differently from true foreground so they are not misclassified as moving objects"],ans:4},
+  {clo:'CLO2',q:"In DETR-style training, bipartite matching (Hungarian) between predictions and GT boxes is used mainly to:",opts:["assign each ground-truth object to exactly one prediction for set-based loss without duplicates","decode H.264 motion vectors","estimate background GMM parameters","replace convolution with sorting","perform per-pixel softmax"],ans:0},
+
+  // ===== CLO3 =====
+  {clo:'CLO3',q:"A conv layer uses 128 input channels, 256 output channels, kernel 3×3. Bias per output channel. Total parameters equal:",opts:["3×3×128×256 + 256","3×128×256","256 only","3×3×256 + 256","128×256 only"],ans:0},
+  {clo:'CLO3',q:"Stride > 1 without dilation typically:",opts:["always preserves H×W with any padding","disables gradients","downsamples spatial resolution","inverts convolution","removes channels"],ans:2},
+  {clo:'CLO3',q:"Zero-padding 'same' in frameworks usually means:",opts:["no padding ever","output is always smaller","pad equals kernel size always","pad chosen so output spatial size follows stride/padding rules consistently","only for 1×1 kernels"],ans:3},
+  {clo:'CLO3',q:"Leaky ReLU vs ReLU: leaky variants mainly try to:",opts:["compute softmax","remove all negatives exactly","replace convolutions","normalize batches","avoid dead neurons for negative inputs"],ans:4},
+  {clo:'CLO3',q:"Parameter sharing in CNNs implies the same filter:",opts:["is applied at every spatial location","cannot be learned","exists only once total false","applies only to red channel","changes per pixel randomly"],ans:0},
+  {clo:'CLO3',q:"A 7×7 depthwise conv (groups = channels) on 128-channel map: parameters roughly:",opts:["7×7 only","128×128","7×7×128 + 128 biases if used","128 only","7×7×128×128"],ans:2},
+  {clo:'CLO3',q:"Grouped convolution with g groups splits channels so each filter sees:",opts:["only batch dimension","one pixel only","the whole dataset","C_in/g input channels per group","all channels always"],ans:3},
+  {clo:'CLO3',q:"Residual block identity shortcut helps optimization by:",opts:["forcing output=0","making the network linear only","removing nonlinearity always","allowing layers to learn residual corrections around an identity path","disabling skip connections"],ans:3},
+  {clo:'CLO3',q:"Inception-style parallel branches are fused mainly to:",opts:["combine multi-scale features in one layer","compute flow","encode video codec","remove pooling","sort detections"],ans:0},
+  {clo:'CLO3',q:"Label smoothing in classification targets helps:",opts:["force one-hot to be sharper","reduce overconfidence / regularize","remove softmax","disable augmentation","increase train error always"],ans:1},
+  {clo:'CLO3',q:"Mixup augmentation linearly blends images and labels to:",opts:["replace conv","remove labels","encourage smoother decision boundaries between classes","make images binary only","compute optical flow"],ans:2},
+  {clo:'CLO3',q:"Early stopping uses validation performance to:",opts:["remove test set","skip optimizer","set kernel to 0","always train longer","halt training before overfitting worsens generalization"],ans:4},
+  {clo:'CLO3',q:"Weight decay (L2 regularization) in AdamW is often applied:",opts:["decoupled from the adaptive gradient scaling step","only at test time","only to biases never","to softmax outputs","to JPEG headers"],ans:0},
+  {clo:'CLO3',q:"A stem layer in ResNet often uses stride-2 conv to:",opts:["track objects","remove channels","compute masks","quickly reduce spatial size early","increase resolution"],ans:3},
+  {clo:'CLO3',q:"Squeeze-and-Excitation (channel attention) recalibrates:",opts:["JPEG quality","spatial positions only","batch size only","NMS thresholds","channel-wise feature responses using global context"],ans:4},
+  {clo:'CLO3',q:"DataParallel vs ModelParallel: DataParallel mainly splits:",opts:["kernels across wavelengths","batch across GPUs; replicated model","dataset files across CPUs only","layers across GPUs; single batch shard","video frames across RAM only"],ans:1},
+  {clo:'CLO3',q:"Mixed-precision training (fp16/bf16) with loss scaling helps:",opts:["remove need for optimizer","speed and memory while maintaining training stability for small gradients","always increase NaNs","only inference","disable convolutions"],ans:1},
+  {clo:'CLO3',q:"Gradient clipping is used when:",opts:["segmentation only","RNN/unstable sequences or large LR risk exploding updates","NMS fails","only for k-means","accuracy is perfect"],ans:1},
+  {clo:'CLO3',q:"Torch 'channels_first' tensor layout is:",opts:["C×N×W×H only","N only","H×W only","N×H×W×C always wrong in torch","N×C×H×W"],ans:4},
+  {clo:'CLO3',q:"A 2×2 max-pool with stride 2 on 10×10 yields:",opts:["5×5","20×20","9×9","10×10","4×4"],ans:0},
+  {clo:'CLO3',q:"Average pooling before FC compared to flattening huge conv maps mainly:",opts:["increases FC parameters","equals max pool always","removes all spatial info incorrectly stated","cannot be used in CNNs","reduces parameters and overfitting risk in the FC layer"],ans:4},
+  {clo:'CLO3',q:"Spectral bias of deep nets: optimization often fits __________ before __________.",opts:["low-frequency / smoother patterns; high-frequency fine details","random labels first","NMS scores","high frequency first always universally","test set first"],ans:0},
+  {clo:'CLO3',q:"Knowledge distillation trains a student using:",opts:["k-means centroids","optical flow only","JPEG tables","hard labels only always","soft targets from a teacher model's logits/temperature"],ans:4},
+  {clo:'CLO3',q:"Cutout / random erasing augmentations encourage the model to:",opts:["ignore the object always","remove validation","use contextual cues instead of memorizing local textures","only work on grayscale","replace labels"],ans:2},
+  {clo:'CLO3',q:"Stochastic Depth (DropPath) in residual training randomly drops:",opts:["NMS","only pooling forever","whole residual blocks during training for regularization","dataset rows","only softmax"],ans:2},
+  {clo:'CLO3',q:"Fixing random seeds in experiments helps but full reproducibility across GPUs can still differ due to:",opts:["JPEG","RGB having three channels","non-deterministic reductions or cudnn benchmark heuristics","conv being linear","always identical on all hardware"],ans:2},
+  {clo:'CLO3',q:"A security team worries about adversarial stickers on stop signs. CNN vulnerability here relates to:",opts:["NMS thresholds","GMM backgrounds","high-dimensional linear-ish behavior and insufficiently robust features","U-Net skips","optical flow smoothness"],ans:2},
+  {clo:'CLO3',q:"Temporal subsampling of video for classification can miss:",opts:["batch norm","all motion always","fast actions occurring between sampled frames","RGB entirely","convolution definition"],ans:2},
+  {clo:'CLO3',q:"Running mean background fails when illumination changes slowly because:",opts:["background statistics drift; need adaptive models or learning","RGB breaks","motion stops","NMS needed","YOLO forbids it"],ans:0},
+  {clo:'CLO3',q:"Shadows often confuse background subtraction because:",opts:["they change intensity but not true object occupancy semantics","they are always ignored by cameras","they equal optical flow","they remove edges","they disable tracking"],ans:0},
+  {clo:'CLO3',q:"Connected components on a binary motion mask helps to:",opts:["run Faster R-CNN always","train ResNet","decode H.264 manually","compute softmax over time","extract candidate blobs for downstream tracking/classification"],ans:4},
+  {clo:'CLO3',q:"A Kalman state for constant-velocity point model often includes:",opts:["only HOG","only class ID","only mask IoU","only softmax logits","position and velocity in each axis"],ans:4},
+  {clo:'CLO3',q:"Hungarian algorithm in multi-object tracking is used for:",opts:["computing conv","semantic segmentation","optimal bipartite matching between predicted and measured objects","JPEG","training YOLO loss"],ans:2},
+  {clo:'CLO3',q:"IOU matching threshold in trackers trades:",opts:["precision of association vs tolerance to motion/prediction error","video codec bitrate","learning rate","batch size only","kernel size only"],ans:0},
+  {clo:'CLO3',q:"Frame skipping in real-time pipelines reduces compute but:",opts:["can miss short events","computes optical flow exact","removes need for camera","fixes ID switches always","always improves accuracy"],ans:0},
+  {clo:'CLO3',q:"Optical flow brightness constancy is violated strongly when:",opts:["images are RGB","specular reflections or sudden lighting changes occur","objects move slowly","batch norm runs","camera is static"],ans:1},
+  {clo:'CLO3',q:"Coarse-to-fine optical flow pyramids help:",opts:["only for segmentation","remove small displacements","only for audio","large displacements by estimating flow at smaller resolutions first","only for kNN"],ans:3},
+  {clo:'CLO3',q:"Mean-shift tracking updates the window by:",opts:["solving YOLO regression","JPEG only","running Faster R-CNN","climbing the density gradient of a feature distribution","sorting pixels"],ans:3},
+  {clo:'CLO3',q:"Centroid tracking without appearance model drifts when:",opts:["RGB is 3-channel","ImageNet pretrained","NMS runs","objects are far apart always","objects overlap and centroids merge"],ans:4},
+  {clo:'CLO3',q:"Video codecs use inter-frame prediction; for raw CV pipelines compressed streams can:",opts:["guarantee better labels","introduce blocking artifacts affecting motion estimation","eliminate need for pixels","remove all redundancy perfectly","replace tracking"],ans:1},
+  {clo:'CLO3',q:"Rolling shutter cameras distort fast motion because:",opts:["they forbid CNNs","they output optical flow","they remove time","rows are exposed at different times","they capture all rows simultaneously always"],ans:3},
+  {clo:'CLO3',q:"A homography relates two views of a plane; misuse when scene is non-planar causes:",opts:["better optical flow always","perfect alignment always","YOLO speedup","model mismatch / poor alignment","segmentation for free"],ans:3},
+  {clo:'CLO3',q:"Short-term vs long-term occlusion: purely motion prediction without re-ID will:",opts:["always keep IDs","train Mask R-CNN","often lose targets after prolonged occlusion","remove GMM","solve segmentation"],ans:2},
+  {clo:'CLO3',q:"Frame-to-frame SSD/YOLO + SORT pipeline complexity is roughly dominated by:",opts:["GMM only","detector forward pass per frame","JPEG entropy coding only","k-means on pixels","U-Net decoder only"],ans:1},
+  {clo:'CLO3',q:"Temporal smoothing of detection scores can reduce:",opts:["true positives always","dataset size","flickering false positives","need for any model","GPU usage to zero"],ans:2},
+  {clo:'CLO3',q:"Background subtraction learning rate too high causes:",opts:["optical flow exactness","foreground objects being absorbed into background quickly","ResNet convergence proof","perfect segmentation","slower adaptation"],ans:1},
+  {clo:'CLO3',q:"ViBe-style pixel models differ from simple frame diff by:",opts:["maintaining per-pixel sample-based background models with random update policies","only using ViT","only Faster R-CNN","only using Sobel","only semantic labels"],ans:0},
+  {clo:'CLO3',q:"When camera moves, static background assumption fails; typical remedy is:",opts:["ignore forever","only classification","only GMM on raw pixels without compensation","motion compensation / ego-motion estimation","only instance seg"],ans:3},
+  {clo:'CLO3',q:"Contrastive self-supervised pretraining benefits transfer because:",opts:["it learns invariances useful as generic visual features","it only clusters filenames","it guarantees detection mAP=1","it removes convolutions","it replaces labels with NMS"],ans:0},
+  {clo:'CLO3',q:"Test-time augmentation (TTA) for image classification averages predictions across:",opts:["multiple transformed views of the same image","NMS thresholds","different training sets","anchor boxes only","video frames only"],ans:0},
+  {clo:'CLO3',q:"Focal loss modifies CE mainly to address:",opts:["slow R-CNN proposals","optical flow brightness","JPEG artifacts","easy-example dominance in dense detection training","GMM drift"],ans:3},
+  {clo:'CLO3',q:"Feature pyramid networks (FPN) help detectors by:",opts:["only kNN","only semantic seg","combining semantically strong low-res maps with high-res weak maps","only audio","removing multi-scale"],ans:2},
+  {clo:'CLO3',q:"Deformable convolution learns:",opts:["optical flow ground truth","GMM parameters always","JPEG tables","sampling offsets for convolution positions","only 1×1 masks"],ans:3},
+  {clo:'CLO3',q:"Soft-NMS decays scores of overlapping boxes instead of hard deletion to:",opts:["replace IoU","train backbone only","reduce sensitivity to exact ordering / keep more true positives","always increase FP","compute flow"],ans:2},
+  {clo:'CLO3',q:"DETR-style set prediction removes hand-crafted anchors by using:",opts:["only U-Net","transformer queries + bipartite matching loss","only HOG","only GMM","only sliding windows on pixels"],ans:1},
+  {clo:'CLO3',q:"ROI Align improves ROI Pool by:",opts:["adding JPEG","bilinear sampling at continuous locations to avoid quantization misalignment","removing interpolation","forcing stride 0","using only max on integers"],ans:1},
+  {clo:'CLO3',q:"Mask scoring in Mask R-CNN is trained with:",opts:["only box regression on full image","only optical flow loss","per-pixel sigmoid BCE style losses on positive ROIs","softmax over boxes only","k-means loss"],ans:2},
+  {clo:'CLO3',q:"DeepLab atrous spatial pyramid pooling (ASPP) aims to:",opts:["remove context","only detect faces","only compress video","capture multi-scale context using parallel dilated convolutions","only track with Kalman"],ans:3},
+  {clo:'CLO3',q:"Boundary loss / contour refinement in segmentation targets:",opts:["crisp object borders where class transitions occur","only image-level accuracy","only JPEG","only NMS","only GMM"],ans:0},
+  {clo:'CLO3',q:"Trilinear upsampling in 3D medical volumes is used because:",opts:["only for sorting","only for audio","voxels have three spatial dimensions requiring 3D interpolation","CNNs cannot use 2D","videos are 1D"],ans:2},
+  {clo:'CLO3',q:"Temporal convolutional networks (TCN) over per-frame CNN features use:",opts:["only Apriori","causal dilated convolutions across time","only GMM","only JPEG","only R-CNN per frame without time"],ans:1},
+  {clo:'CLO3',q:"Contrastive video pretraining might use:",opts:["temporally nearby patches/clips as positives","only optical flow GT","only NMS","only ImageNet labels","only negative pairs always"],ans:0},
+  {clo:'CLO3',q:"SlowFast networks use:",opts:["only SSD","only Mask R-CNN","a low-frame-rate high-capacity pathway + a high-frame-rate lightweight pathway","only GMM","two identical full networks at same fps always"],ans:2},
+  {clo:'CLO3',q:"Trajectory LSTM on detection features helps by:",opts:["only semantic seg","removing time","only JPEG","modeling temporal dependencies of each track's appearance/motion","replacing conv"],ans:3},
+  {clo:'CLO3',q:"Graph neural networks on tracklets can represent:",opts:["only pixels independent","only softmax","only HOG","objects as nodes and interactions/edges across time-space","only DBSCAN on filenames"],ans:3},
+  {clo:'CLO3',q:"Transformer trackers represent search relation using:",opts:["only GMM","only mean shift","only kNN on RGB","only Sobel","attention between template and search token embeddings"],ans:4},
+  {clo:'CLO3',q:"Optical flow as supervision for representation learning can provide:",opts:["anchor boxes","instance masks always","pseudo-labels for motion-aware features","class labels always","JPEG headers"],ans:2},
+  {clo:'CLO3',q:"Self-supervised depth from monocular video often exploits:",opts:["R-CNN proposals only","NMS only","GMM only","photometric consistency between views with estimated pose","U-Net only on text"],ans:3},
+  {clo:'CLO3',q:"Multi-task learning detection + segmentation can share:",opts:["only Kalman","only k-means","only JPEG decoder","nothing ever","a backbone with task-specific heads"],ans:4},
+  {clo:'CLO3',q:"Hard negative mining in older detectors referred to:",opts:["ROI Align offsets","optical flow pyramids","training more on misclassified background patches","GMM update rates","mining bitcoin"],ans:2},
+  {clo:'CLO3',q:"OHEM (Online Hard Example Mining) selects:",opts:["random easy patches only","only anchors with IoU=0 always","only cluster centers","only flow vectors","high-loss examples within a batch for training focus"],ans:4},
+  {clo:'CLO3',q:"Balanced sampling in detection datasets addresses:",opts:["long-tail class frequency mismatch","optical flow smoothness only","JPEG compression","batch norm mean","kernel symmetry"],ans:0},
+  {clo:'CLO3',q:"Copy-paste augmentation for instance segmentation:",opts:["only for audio","pastes objects onto new backgrounds with mask-aware blending","only for GMM","only for sorting","deletes masks"],ans:1},
+  {clo:'CLO3',q:"Point-based instance segmentation (e.g., PointRend idea) refines:",opts:["only optical flow","only full-image softmax","uncertain boundary points rather than all pixels equally","only center pixels","only YOLO grid"],ans:2},
+  {clo:'CLO3',q:"Neural architecture search for detectors trades:",opts:["always human design out","only kNN","compute for discovery of efficient modules","only NMS sort","only JPEG"],ans:2},
+  {clo:'CLO3',q:"Quantization-aware training helps INT8 deployment by:",opts:["removing conv","simulating low-precision arithmetic during training","only GMM","only optical flow","only increasing model size"],ans:1},
+  {clo:'CLO3',q:"Knowledge distillation from a heavy detector to a light one can transfer:",opts:["softened class distributions and sometimes intermediate features","only JPEG tables","only filenames","only NMS thresholds","only Kalman noise"],ans:0},
+  {clo:'CLO3',q:"Open-vocabulary detection leverages:",opts:["text-image aligned embeddings (e.g., CLIP-like) to generalize beyond closed set","only GMM","only U-Net 2015 only","only HOG","only Sobel"],ans:0},
+  {clo:'CLO3',q:"Video instance segmentation requires:",opts:["only per-frame semantic labels","only optical flow visualization","only bounding boxes without time","consistent object masks across time (IDs)","only classification"],ans:3},
+  {clo:'CLO3',q:"STCN (space-time correspondences) style propagation uses:",opts:["only Faster R-CNN boxes","memory of past frames to refine masks","only k-means","only GMM","only JPEG"],ans:1},
+  {clo:'CLO3',q:"Contrastive patch matching across frames encourages:",opts:["invariance to appearance changes while preserving correspondence","only anchor offsets","random predictions","only softmax on classes","only NMS"],ans:0},
+  {clo:'CLO3',q:"When deploying YOLO on edge, INT8 quantization may hurt small objects because:",opts:["RGB breaks","NMS disappears","stride becomes 0","quantization error affects low-magnitude activations/fine features","INT8 always improves small objects"],ans:3},
+  {clo:'CLO3',q:"Temporal ensemble of models (different checkpoints) at inference can:",opts:["always hurt accuracy","replace training","reduce variance / stabilize predictions at extra compute","only for JPEG","only for GMM"],ans:2},
+  {clo:'CLO3',q:"Active learning for segmentation prioritizes labeling:",opts:["only detection NMS outputs","uncertain / high-entropy regions","random 1 pixel","only ImageNet","only center crop"],ans:1},
+  {clo:'CLO3',q:"Synthetic data for detection/seg is useful but risks:",opts:["making NMS illegal","removing conv","removing need for real data always","perfect realism always","sim-to-real domain gap"],ans:4},
+  {clo:'CLO3',q:"Differentiable rendering bridges 3D objects to 2D by:",opts:["only JPEG","enabling gradients through projection/rasterization approximations","only kNN","only GMM","forbidding gradients"],ans:1},
+  {clo:'CLO3',q:"NeRF novel view synthesis optimizes:",opts:["NMS only","GMM background only","YOLO grid only","a continuous radiance field per scene","U-Net only on audio"],ans:3},
+  {clo:'CLO3',q:"Multi-frame attention for video recognition aggregates:",opts:["only one frame always","only JPEG","only Sobel","tokens across time to relate long-range dependencies","only optical flow vectors without appearance"],ans:3},
+  {clo:'CLO3',q:"Contrastive language-image pretraining helps zero-shot classification because:",opts:["text removes images","GMM clusters words","NMS provides language","CNN cannot embed","text and image live in a shared embedding space"],ans:4},
+  {clo:'CLO3',q:"Explainability hooks on CNNs (Grad-CAM) localize:",opts:["exact causal physical reasoning guaranteed","NMS boxes only","Kalman covariances only","regions contributing to a class decision via gradient-weighted maps","JPEG blocks only"],ans:3},
+];
+
+// ===================== STATE =====================
+let questions = [];
+let currentIdx = 0;
+let score = 0;
+let wrongCount = 0;
+let skippedCount = 0;
+let answers = []; // {status:'correct'|'wrong'|'skip', chosen, correct}
+let timerInterval = null;
+let timerLeft = 0;
+let startTime = 0;
+
+// Settings
+let numQs = 20;
+let timerSecs = 30;
+let shuffleQ = true;
+let instantFb = true;
+
+document.getElementById('totalQCount').textContent = ALL_QUESTIONS.length;
+
+function shuffle(arr) {
+  return [...arr].sort(() => Math.random() - 0.5);
+}
+
+function startTest() {
+  numQs = parseInt(document.getElementById('numQs').value) || 20;
+  timerSecs = parseInt(document.getElementById('timerSecs').value) || 0;
+  shuffleQ = document.getElementById('shuffleQ').checked;
+  instantFb = document.getElementById('instantFb').checked;
+  const cloFilter = document.getElementById('cloFilter').value;
+
+  let pool = ALL_QUESTIONS;
+  if (cloFilter === 'clo2') pool = ALL_QUESTIONS.filter(q => q.clo === 'CLO2');
+  else if (cloFilter === 'clo3') pool = ALL_QUESTIONS.filter(q => q.clo === 'CLO3');
+
+  if (shuffleQ) pool = shuffle(pool);
+  questions = pool.slice(0, Math.min(numQs, pool.length));
+
+  answers = new Array(questions.length).fill(null);
+  currentIdx = 0;
+  score = 0;
+  wrongCount = 0;
+  skippedCount = 0;
+  startTime = Date.now();
+
+  showScreen('quizScreen');
+  renderQuestion();
+}
+
+function showScreen(id) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+}
+
+function renderQuestion() {
+  const q = questions[currentIdx];
+  document.getElementById('qCurrent').textContent = currentIdx + 1;
+  document.getElementById('qTotal').textContent = questions.length;
+  document.getElementById('qNumBadge').textContent = `Q${currentIdx + 1}`;
+  document.getElementById('qCloBadge').textContent = q.clo;
+  document.getElementById('questionText').textContent = q.q;
+  document.getElementById('scoreCorrect').textContent = score;
+  document.getElementById('scoreWrong').textContent = wrongCount;
+
+  const pct = (currentIdx / questions.length) * 100;
+  document.getElementById('progressBar').style.width = pct + '%';
+
+  // Options
+  const grid = document.getElementById('optionsGrid');
+  grid.innerHTML = '';
+  const letters = ['A','B','C','D','E'];
+  q.opts.forEach((opt, i) => {
+    const btn = document.createElement('button');
+    btn.className = 'option-btn';
+    btn.innerHTML = `<span class="option-letter">${letters[i]}</span><span>${opt}</span>`;
+    btn.onclick = () => selectOption(i);
+    grid.appendChild(btn);
+  });
+
+  // Restore previous answer if revisiting
+  if (answers[currentIdx]) {
+    applyAnswerState(answers[currentIdx]);
+  }
+
+  // Feedback
+  document.getElementById('feedbackBox').style.display = 'none';
+  document.getElementById('btnNext').disabled = !answers[currentIdx];
+  document.getElementById('btnSkip').disabled = !!answers[currentIdx];
+
+  // Timer
+  clearInterval(timerInterval);
+  if (timerSecs > 0 && !answers[currentIdx]) {
+    timerLeft = timerSecs;
+    updateTimerDisplay();
+    const pill = document.getElementById('timerPill');
+    pill.style.display = 'flex';
+    timerInterval = setInterval(() => {
+      timerLeft--;
+      updateTimerDisplay();
+      if (timerLeft <= 0) {
+        clearInterval(timerInterval);
+        autoSkip();
+      }
+    }, 1000);
+  } else {
+    document.getElementById('timerPill').style.display = timerSecs > 0 ? 'flex' : 'none';
+    document.getElementById('timerDisplay').textContent = timerSecs > 0 ? timerSecs + 's' : '--';
+  }
+}
+
+function updateTimerDisplay() {
+  const el = document.getElementById('timerDisplay');
+  const pill = document.getElementById('timerPill');
+  el.textContent = timerLeft + 's';
+  pill.className = 'timer-pill';
+  if (timerLeft <= 5) pill.classList.add('danger');
+  else if (timerLeft <= 10) pill.classList.add('warning');
+}
+
+function autoSkip() {
+  if (answers[currentIdx]) return;
+  skipQuestion();
+}
+
+function selectOption(idx) {
+  if (answers[currentIdx]) return;
+  clearInterval(timerInterval);
+
+  const q = questions[currentIdx];
+  const isCorrect = idx === q.ans;
+  const status = isCorrect ? 'correct' : 'wrong';
+
+  answers[currentIdx] = { status, chosen: idx, correct: q.ans };
+
+  if (isCorrect) score++;
+  else wrongCount++;
+
+  document.getElementById('scoreCorrect').textContent = score;
+  document.getElementById('scoreWrong').textContent = wrongCount;
+
+  if (instantFb) {
+    applyAnswerState(answers[currentIdx]);
+    showFeedback(isCorrect, q.opts[q.ans]);
+  }
+
+  document.getElementById('btnNext').disabled = false;
+  document.getElementById('btnSkip').disabled = true;
+}
+
+function applyAnswerState(ans) {
+  if (!ans) return;
+  const btns = document.querySelectorAll('.option-btn');
+  btns.forEach((btn, i) => {
+    btn.disabled = true;
+    if (i === ans.correct) btn.classList.add('correct');
+    if (i === ans.chosen && ans.chosen !== ans.correct) btn.classList.add('wrong');
+    if (ans.status === 'skip' && i === ans.correct) btn.classList.add('correct');
+  });
+}
+
+function showFeedback(isCorrect, correctText) {
+  const box = document.getElementById('feedbackBox');
+  const icon = document.getElementById('fbIcon');
+  const text = document.getElementById('fbText');
+  box.style.display = 'flex';
+  if (isCorrect) {
+    box.className = 'feedback-box correct-fb';
+    icon.textContent = '✅';
+    text.textContent = 'Sahi jawab! Shabash!';
+  } else {
+    box.className = 'feedback-box wrong-fb';
+    icon.textContent = '❌';
+    text.textContent = `Galat! Sahi jawab: ${correctText}`;
+  }
+}
+
+function skipQuestion() {
+  if (answers[currentIdx]) return;
+  clearInterval(timerInterval);
+
+  const q = questions[currentIdx];
+  answers[currentIdx] = { status: 'skip', chosen: -1, correct: q.ans };
+  skippedCount++;
+
+  if (instantFb) {
+    applyAnswerState(answers[currentIdx]);
+    const box = document.getElementById('feedbackBox');
+    box.style.display = 'flex';
+    box.className = 'feedback-box wrong-fb';
+    document.getElementById('fbIcon').textContent = '⏭';
+    document.getElementById('fbText').textContent = `Skip! Sahi jawab: ${q.opts[q.ans]}`;
+  }
+
+  document.getElementById('btnNext').disabled = false;
+  document.getElementById('btnSkip').disabled = true;
+}
+
+function nextQuestion() {
+  currentIdx++;
+  if (currentIdx >= questions.length) {
+    showResults();
+  } else {
+    renderQuestion();
+  }
+}
+
+function showResults() {
+  clearInterval(timerInterval);
+  showScreen('resultsScreen');
+
+  const total = questions.length;
+  const pct = Math.round((score / total) * 100);
+  const timeTaken = Math.round((Date.now() - startTime) / 1000);
+
+  // Grade ring
+  document.getElementById('gradeRing').style.setProperty('--pct', pct + '%');
+  document.getElementById('gradePct').textContent = pct + '%';
+
+  document.getElementById('resCorrect').textContent = score;
+  document.getElementById('resWrong').textContent = wrongCount;
+  document.getElementById('resSkipped').textContent = skippedCount;
+  document.getElementById('resTime').textContent = timeTaken + 's';
+
+  // Grade
+  let grade, emoji;
+  if (pct >= 90) { grade = 'A+ — Outstanding! 🏆'; emoji = '🎉'; }
+  else if (pct >= 80) { grade = 'A — Excellent!'; emoji = '⭐'; }
+  else if (pct >= 70) { grade = 'B — Good job!'; emoji = '👍'; }
+  else if (pct >= 60) { grade = 'C — Pass! Thoda aur mehnat karo'; emoji = '📚'; }
+  else if (pct >= 50) { grade = 'D — Weak pass. Review karo.'; emoji = '⚠️'; }
+  else { grade = 'F — Fail. Dobara practice karo!'; emoji = '💪'; }
+
+  document.getElementById('resultTitle').textContent = `${emoji} ${score}/${total} Correct`;
+  document.getElementById('resultSub').textContent = `${timeTaken} seconds mein mukammal kiya`;
+  document.getElementById('gradeBanner').textContent = `📊 Grade: ${grade} (${pct}%)`;
+
+  // Review list
+  renderReview('all');
+}
+
+function renderReview(filter) {
+  const list = document.getElementById('reviewList');
+  list.innerHTML = '';
+  const letters = ['A','B','C','D','E'];
+
+  questions.forEach((q, i) => {
+    const ans = answers[i];
+    if (!ans) return;
+    if (filter === 'wrong' && ans.status !== 'wrong') return;
+    if (filter === 'correct' && ans.status !== 'correct') return;
+    if (filter === 'skip' && ans.status !== 'skip') return;
+
+    const div = document.createElement('div');
+    div.className = `review-item ${ans.status === 'correct' ? 'correct-rev' : ans.status === 'skip' ? 'skip-rev' : 'wrong-rev'}`;
+
+    const icon = ans.status === 'correct' ? '✅' : ans.status === 'skip' ? '⏭' : '❌';
+    const chosenText = ans.chosen >= 0 ? `${letters[ans.chosen]}. ${q.opts[ans.chosen]}` : 'Skipped';
+    const correctText = `${letters[ans.correct]}. ${q.opts[ans.correct]}`;
+
+    div.innerHTML = `
+      <div class="review-icon">${icon}</div>
+      <div class="review-content">
+        <div class="review-q">Q${i+1} [${q.clo}]: ${q.q.substring(0, 100)}${q.q.length > 100 ? '...' : ''}</div>
+        <div class="review-ans">
+          ${ans.status !== 'correct' ? `<span class="n">Aapka: ${chosenText}</span>` : ''}
+          <span class="y">✓ Sahi: ${correctText}</span>
+        </div>
+      </div>
+    `;
+    list.appendChild(div);
+  });
+
+  if (list.children.length === 0) {
+    list.innerHTML = '<div style="color:var(--muted);text-align:center;padding:2rem;">Koi sawaal is filter mein nahi</div>';
+  }
+}
+
+function filterReview(type, btn) {
+  document.querySelectorAll('.ftab').forEach(t => t.classList.remove('active'));
+  btn.classList.add('active');
+  renderReview(type);
+}
+
+function restartTest() {
+  startTest();
+}
+
+function goHome() {
+  clearInterval(timerInterval);
+  showScreen('startScreen');
+}
+</script>
+</body>
+</html>
